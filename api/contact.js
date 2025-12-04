@@ -39,9 +39,11 @@ export default async function handler(req, res) {
     }
 
     // Отправка email
+    const recipientEmail = process.env.RECIPIENT_EMAIL || '';
+    
     const data = await resend.emails.send({
       from: 'ANALYZ Contact <onboarding@resend.dev>',
-      to: ['den.minzakirov@gmail.com'],
+      to: [recipientEmail],
       replyTo: email,
       subject: `New inquiry from ${name} - ${company}`,
       html: `

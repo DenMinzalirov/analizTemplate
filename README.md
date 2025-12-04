@@ -100,17 +100,26 @@ php -S localhost:8000
 
 ### Настройка формы обратной связи
 
-В `script.js` найдите функцию `simulateFormSubmission` и замените её на реальную интеграцию:
+Форма использует **Vercel Serverless Functions + Resend** для отправки email.
 
-```javascript
-// Пример интеграции с backend
-function submitForm(data) {
-    return fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data)
-    });
-}
+#### Переменные окружения:
+
+В `.env` файле (для локальной разработки):
+```env
+RESEND_API_KEY=your_resend_api_key
+RECIPIENT_EMAIL=den.minzakirov@gmail.com
+```
+
+В **Vercel Dashboard** (для продакшена):
+1. Settings → Environment Variables
+2. Добавьте:
+   - `RESEND_API_KEY` - API ключ от Resend
+   - `RECIPIENT_EMAIL` - email на который будут приходить заявки
+
+#### Локальное тестирование:
+```bash
+vercel dev
+# Откройте http://localhost:3000
 ```
 
 ### Варианты интеграции формы:
