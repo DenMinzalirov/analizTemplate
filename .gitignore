@@ -38,3 +38,10 @@ build/
 *.min.js
 *.min.css
 
+# Dependencies
+node_modules/
+package-lock.json
+
+# Vercel
+.vercel
+

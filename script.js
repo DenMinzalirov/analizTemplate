@@ -127,26 +127,31 @@ contactForm.addEventListener('submit', async (e) => {
     }
 });
 
-// Simulate form submission (replace with actual backend integration)
+// Submit form to Vercel Serverless Function with Resend
 function simulateFormSubmission(data) {
-    return new Promise((resolve, reject) => {
-        setTimeout(() => {
-            // For demonstration purposes, always resolve
-            // In production, integrate with your backend API
-            console.log('Form data:', data);
-            
-            // Example: Send to email service or backend
-            // fetch('/api/contact', {
-            //     method: 'POST',
-            //     headers: { 'Content-Type': 'application/json' },
-            //     body: JSON.stringify(data)
-            // })
-            // .then(response => response.json())
-            // .then(result => resolve(result))
-            // .catch(error => reject(error));
-            
-            resolve({ success: true });
-        }, 1500);
+    // Определяем API endpoint в зависимости от окружения
+    const apiUrl = window.location.hostname === 'localhost' 
+        ? 'http://localhost:3000/api/contact'
+        : '/api/contact';
+
+    return fetch(apiUrl, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(data)
+    })
+    .then(response => {
+        if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+        }
+        return response.json();
+    })
+    .then(result => {
+        if (!result.success) {
+            throw new Error(result.error || 'Unknown error occurred');
+        }
+        return result;
     });
 }
 

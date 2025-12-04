@@ -1,0 +1,23 @@
+{
+  "name": "analiztemplate",
+  "version": "1.0.0",
+  "description": "Профессиональный одностраничный сайт для компании, специализирующейся на анализе рынков, данных и квантовых услугах высокого уровня.",
+  "main": "script.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DenMinzalirov/analizTemplate.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/DenMinzalirov/analizTemplate/issues"
+  },
+  "homepage": "https://github.com/DenMinzalirov/analizTemplate#readme",
+  "dependencies": {
+    "resend": "^6.5.2"
+  }
+}
